@@ -1,15 +1,19 @@
-{
-  "name": "mi-app-railway",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "dependencies": {
-    "express": "^5.1.0"
-  }
-}
+const express = require('express'); 
+const app = express(); 
+const PORT = process.env.PORT || 3000; 
+
+app.get('/', (req, res) => {
+  res.send('¡Hola! Mi primera app en Railway 🚂');
+ }); 
+ 
+app.get('/api/status', (req, res) => { 
+  res.json({ 
+    message: 'API funcionando correctamente', 
+    timestamp: new Date().toISOString(), 
+    environment: process.env.NODE_ENV || 'development' 
+  });
+}); 
+
+app.listen(PORT, () => {
+  console.log(`Servidor corriendo en puerto ${PORT}`); 
+});
